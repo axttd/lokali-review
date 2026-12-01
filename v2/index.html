@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lokali app review v2 · Overview</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+  .rules { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; max-width: 1100px; }
+  .rule { background: #fff; border-radius: 16px; padding: 16px 18px; } .rule i { font-style: normal; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #2F5D3A; color: #fff; font-weight: 700; font-size: 13px; } .rule b { display: block; margin: 8px 0 4px; font-size: 15px; } .rule p { font-size: 13px; line-height: 19px; color: #4A524B; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 1100px; } @media (max-width: 800px) { .two { grid-template-columns: 1fr; } }
+  .big2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 1100px; } .big2 a { display: block; background: #fff; border-radius: 16px; padding: 20px 22px; text-decoration: none; color: inherit; } .big2 a:hover { outline: 2px solid #2F5D3A; } .big2 b { font-size: 18px; } .big2 p { color: #5F665F; margin-top: 4px; }
+  .cnt { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<div class="page">
+<h1>Lokali app review <span>· v2</span></h1>
+<p class="meta">Live prototype v0.57.3 · all 38 guest and host screens, every section, top to bottom · admin later · 1 Dec 2026</p>
+<span class="badge">Supersedes v1, which is kept for study. <a href="../v1/index.html">See v1</a></span>
+<nav class="top"><a class="on" href="index.html">Overview</a><a href="guest.html">Guest app</a><a href="host.html">Host app</a></nav>
+
+<h2 class="s">Open the screens</h2>
+<div class="big2">
+  <a href="guest.html"><b>Guest app · 19 screens</b><p>Home to Account. Each screen: what I found section by section, the real screen at full length, and a proposed mock.</p><div class="cnt"><span class="call keep">Keep 4</span><span class="call tweak">Tweak 9</span><span class="call re">Restructure 6</span></div></a>
+  <a href="host.html"><b>Host app · 19 screens</b><p>Intro and sign-up to Menu, including all sign-up steps, the 3 status states and Check in.</p><div class="cnt"><span class="call keep">Keep 6</span><span class="call tweak">Tweak 10</span><span class="call re">Restructure 3</span></div></a>
+</div>
+
+<h2 class="s">How v2 was made</h2>
+<div class="box"><ul>
+  <li><b>Every screen captured top to bottom</b> from the live app (72 captures), including what's below the fold, the 4 intro slides, all 4 sign-up steps, the 3 application states and Check in. The "Now" phones are those real captures, not redrawings.</li>
+  <li><b>Judged on structure only</b>: hierarchy, containers, spacing, controls, flow, and whether the numbers agree. What a photo shows is ignored.</li>
+  <li><b>Every screen has a proposed mock</b>, including the ones to keep; for those the mock shows the small change, or the notes say "no structural change".</li>
+</ul></div>
+
+<h2 class="s">Verdict</h2>
+<div class="box" style="font-size:16px;line-height:24px"><b class="g">Strong product, inconsistent structure.</b> The flows are complete and thoughtful, and some screens are excellent: host <b>Booking</b> is the model (plain sections, light group lines, one highlight, danger last). Most other screens don't follow it: they put every section in a tinted box, use 3–4 container styles, switch heading styles, and float the main button even when nothing is being paid. Spreading the host Booking pattern to the other 37 screens is the single biggest improvement, and it makes the app calmer without making it plain.</div>
+
+<h2 class="s">5 rules behind every proposal</h2>
+<div class="rules">
+  <div class="rule"><i>1</i><b>One hero per screen</b><p>The thing the screen is for is the biggest or boldest: a total, a refund, the calendar, the next class. Not necessarily a photo.</p></div>
+  <div class="rule"><i>2</i><b>Cards for objects, one highlight</b><p>Things you tap (a trip, a listing, a time, a payment option) are outlined cards. At most one tinted highlight per screen. Never a box inside a box.</p></div>
+  <div class="rule"><i>3</i><b>Space before lines</b><p>Sections split by space and a heading; a light line only between groups. One heading style, no icons.</p></div>
+  <div class="rule"><i>4</i><b>Rich where it should be</b><p>Home, Experience, Confirmed and Today stay rich. Cancel, Bank, settings and forms stay quiet on purpose. Personal covers stay.</p></div>
+  <div class="rule"><i>5</i><b>Floating bar for money only</b><p>Book now, Continue with a price, Pay now: floating. Save, Next, Post, Submit and destructive actions: docked full width.</p></div>
+</div>
+
+<h2 class="s">Critical: wrong or misleading</h2>
+<div class="box crit"><ul>
+  <li><b>Host stats disagree.</b> Experience page "Meet your guide": 1,240 guests hosted, reply &lt; 1 h. Host profile: 312 guests hosted, 1 hour.</li>
+  <li><b>Place counts disagree.</b> Search: "Kuala Selangor · 40 experiences". Home: "Selangor · 3 experiences". Results for Kuala Selangor: 18, mostly in Penang, Pulau Tioman and Sabah, with no label.</li>
+  <li><b>Host sign-up can be submitted without the required IC.</b> Step 4 says "IC still needed", and Submit application is active.</li>
+  <li><b>Same person, two states.</b> Guest Account offers "Become a host · Start" to Aina, who has hosted since Nov 2026 on the same account.</li>
+  <li><b>Child's age differs.</b> Irfan is 6 in the host chat and "age 7" on host Booking.</li>
+  <li><b>One thing, two names.</b> Search: "Show 18 experiences"; Results: "18 trips". Guest chat: "3 guests"; everywhere else: "2 adults, 1 child".</li>
+</ul></div>
+
+<h2 class="s">System-level findings (across all 38)</h2>
+<div class="two">
+  <div class="box"><b class="g">Works</b><ul>
+    <li><b>Flows are complete</b>: search → book → pay → confirmed → booking → cancel or review; apply → status → Today → booking → payout.</li>
+    <li><b>Money adds up</b> on host screens (RM 480 − 15% = RM 408 on Today, Booking, Earnings, Menu; RM 85 → RM 72.25).</li>
+    <li><b>Danger zones are right</b>: Cancel booking, Cancel class and Delete account are set apart and red.</li>
+    <li><b>Docked footers already exist</b> on Search, Sign in and Teams: the pattern fits.</li>
+    <li><b>Guest Account and host Menu share one structure.</b></li>
+  </ul></div>
+  <div class="box"><b class="red">Doesn't work</b><ul>
+    <li><b>Containers</b>: cream tint, green tint, outlined, white raised and gradient, used without a rule; boxes inside boxes on Experience, Checkout, Host profile, Reviews and Earnings.</li>
+    <li><b>Headings</b>: some with icons, some without, even on the same page (Experience: 7 with, 4 without).</li>
+    <li><b>Floating panels</b> on Confirmed, Review, sign-up, status, Add slot and the listing steps, though only 4 screens take money.</li>
+    <li><b>Duplicate components</b>: two reply styles (guest vs host Reviews), two inbox row styles, black vs green selected controls.</li>
+    <li><b>Two heroes</b> on Today and Earnings; <b>no hero</b> on Results, Edit listing and host Bookings.</li>
+  </ul></div>
+</div>
+
+<h2 class="s">What v1 got wrong (kept for study)</h2>
+<div class="box"><ul>
+  <li>v1 judged long screens from their text and the first 874 px; v2 looked at every section.</li>
+  <li>v1's "Now" phones were redrawn from memory and were wrong in places (Cancel's buttons, Results' chips, the prices, Today's date list). v2 uses the real captures.</li>
+  <li>v1 said floating bars cover content on Add time slot and Meet your guide. Scrolled to the end, they don't: those were mid-scroll captures. Withdrawn.</li>
+  <li>v1's mocks swung to lines under every row and dropped a personal cover; v2 keeps covers, uses space before lines and one highlight per screen.</li>
+  <li>v1 missed the biggest finding: host Booking already has the right structure.</li>
+</ul></div>
+
+<footer>Mocks reuse the live words, numbers and palette. Photos are stand-ins. Admin not included.</footer>
+</div>
+</body>
+</html>

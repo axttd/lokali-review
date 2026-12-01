@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lokali app review v1 · v0.57.3</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font: 400 14px/21px Inter, system-ui, -apple-system, sans-serif; color: #1F2A22; background: #EFEDE6; }
+  .page { max-width: 1240px; margin: 0 auto; padding: 32px 24px 80px; }
+  h1 { font-size: 26px; line-height: 32px; letter-spacing: -.01em; }
+  h2 { font-size: 19px; line-height: 26px; margin: 40px 0 12px; }
+  h3 { font-size: 15px; margin: 18px 0 6px; }
+  .meta { color: #5F665F; margin-top: 4px; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 0; } nav a { padding: 6px 12px; border-radius: 999px; background: #fff; color: #1F2A22; text-decoration: none; font-size: 13px; font-weight: 600; }
+  .verdict { margin-top: 20px; background: #fff; border-radius: 16px; padding: 18px 20px; font-size: 16px; line-height: 24px; max-width: 900px; } .verdict b { color: #2F5D3A; }
+  .box { background: #fff; border-radius: 16px; padding: 18px 22px; max-width: 900px; }
+  .box li { margin: 6px 0 6px 18px; } .box li b { font-weight: 650; }
+  .crit li::marker { color: #C8102E; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 900px; } @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+  .good h3 { color: #2F5D3A; } .bad h3 { color: #B5462B; }
+  table { width: 100%; max-width: 900px; border-collapse: collapse; background: #fff; border-radius: 16px; overflow: hidden; }
+  th, td { text-align: left; padding: 9px 14px; border-top: 1px solid #ECE9E0; vertical-align: top; font-size: 13px; line-height: 19px; }
+  th { background: #F7F5EF; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: #5F665F; border-top: 0; }
+  td:first-child { white-space: nowrap; font-weight: 600; }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; } .ok { background: #E3EEE2; color: #2F5D3A; } .fx { background: #FBEBD2; color: #8A5A10; } .mk { background: #F8DADA; color: #A3122A; }
+  td a { color: #2F5D3A; font-weight: 600; }
+  /* mocks */
+  .mock { margin-top: 16px; }
+  .mock > p.sub { color: #5F665F; max-width: 900px; margin-bottom: 14px; }
+  .wrap { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+  .col { width: 360px; } .col > b { display: block; font-size: 15px; } .col > p { font-size: 13px; line-height: 18px; color: #5F665F; margin: 4px 0 10px; min-height: 36px; }
+  .col.rec > b { color: #C8102E; } .col.rec .ph { outline: 2px solid #C8102E; outline-offset: 4px; }
+  .ph { position: relative; width: 360px; background: #fff; border-radius: 34px; overflow: hidden; border: 7px solid #111; box-shadow: 0 12px 40px rgba(0,0,0,.12); padding-bottom: 22px; }
+  .notes { width: 340px; background: #fff; border-radius: 16px; padding: 18px 20px; } .notes h4 { font-size: 15px; margin-bottom: 8px; } .notes li { margin: 6px 0 6px 18px; font-size: 13px; line-height: 19px; }
+  /* phone parts */
+  .bar { position: relative; text-align: center; padding: 18px 20px 12px; } .bar b { display: block; font-size: 16px; } .bar small { display: block; font-size: 12px; color: #6B716B; margin-top: 1px; } .bar .bk { position: absolute; left: 18px; top: 16px; font-size: 22px; line-height: 22px; }
+  .in { padding: 0 18px; }
+  .lt { font-size: 28px; line-height: 34px; font-weight: 750; letter-spacing: -.01em; padding: 30px 18px 10px; }
+  .mut { color: #6B716B; } .sm { font-size: 12px; line-height: 17px; } .b { font-weight: 650; }
+  .st { color: #E2A93B; letter-spacing: 1px; }
+  .av { width: 38px; height: 38px; border-radius: 50%; background: #2F5D3A center / cover; color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 13px; flex: none; }
+  .who { display: flex; align-items: center; gap: 10px; } .who b { display: block; font-size: 15px; } .who small { display: block; font-size: 12px; color: #6B716B; } .who > .st { margin-left: auto; }
+  .txt { font-size: 15px; line-height: 22px; margin-top: 8px; }
+  .pics { display: flex; gap: 8px; margin-top: 10px; } .pics span { width: 72px; height: 72px; border-radius: 14px; background: #ccc center / cover; }
+  .tint { background: #F3F1EA; border-radius: 16px; padding: 14px; } .tintg { background: #E8F0E4; border-radius: 14px; padding: 12px 14px; color: #2F5D3A; }
+  .bord { border: 1px solid #E3E0D6; border-radius: 16px; padding: 14px; }
+  .hr { border-top: 1px solid #ECE9E0; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; }
+  .lines .row { padding: 6px 0; font-size: 14px; }
+  .chips { display: flex; gap: 6px; overflow: hidden; padding: 4px 0; } .chips span { flex: none; height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid #DDD9CE; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; } .chips span.on { background: #2F5D3A; border-color: #2F5D3A; color: #fff; }
+  .seg { display: inline-flex; background: #F3F1EA; border-radius: 999px; padding: 3px; } .seg span { padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #5F665F; } .seg span.on { background: #fff; color: #1F2A22; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+  .thumb { width: 56px; height: 56px; border-radius: 12px; background: #9AA center / cover; flex: none; }
+  .card { border-radius: 20px; overflow: hidden; } .card .img { height: 170px; background: #888 center / cover; position: relative; } .card .ov { position: absolute; left: 12px; bottom: 12px; right: 12px; color: #fff; font-size: 12px; background: rgba(20,40,28,.55); border-radius: 10px; padding: 6px 10px; }
+  .cta { margin: 18px 18px 0; height: 50px; border-radius: 999px; background: linear-gradient(90deg, #F6D27A, #E2A93B); display: grid; place-items: center; font-weight: 700; }
+  .cta.red { background: #fff; border: 1.5px solid #C8102E; color: #C8102E; } .cta.redf { background: #C8102E; color: #fff; }
+  .ghost { margin: 10px 18px 0; text-align: center; font-weight: 600; }
+  .dk { background: #2E5544; color: #fff; border-radius: 18px; padding: 14px 16px; } .dk .w { font-size: 12px; color: rgba(255,255,255,.75); } .dk .t { font-size: 17px; font-weight: 700; margin-top: 2px; }
+  .pbar { height: 4px; border-radius: 2px; background: rgba(255,255,255,.25); margin-top: 10px; } .pbar i { display: block; height: 100%; border-radius: 2px; background: #F2C45A; }
+  .gbar { height: 4px; border-radius: 2px; background: #ECE9E0; } .gbar i { display: block; height: 100%; border-radius: 2px; background: #2F5D3A; }
+  .tick { width: 22px; height: 22px; border-radius: 50%; background: #2F5D3A; color: #fff; display: grid; place-items: center; font-size: 12px; flex: none; }
+  .cal { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 13px; row-gap: 6px; } .cal span { height: 32px; display: grid; place-items: center; } .cal .h { color: #6B716B; font-size: 11px; height: 18px; } .cal .on { background: #2F5D3A; color: #fff; border-radius: 50%; width: 32px; margin: 0 auto; } .cal .av2 { font-weight: 700; } .cal .x { color: #C4C1B8; }
+  .radio { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #C9C5BA; flex: none; } .radio.on { border: 6px solid #2F5D3A; }
+  .leaf { color: #2F5D3A; }
+  .pill { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #F3F1EA; }
+  .rep { margin: 10px 0 0 20px; padding-left: 12px; border-left: 2px solid #CFE0CF; font-size: 14px; } .rep small { display: block; font-size: 12px; font-weight: 600; color: #2F5D3A; }
+  .rep0 { margin-top: 10px; background: #fff; border-radius: 12px; border-left: 3px solid #2F5D3A; padding: 8px 12px; font-size: 14px; } .rep0 small { display: block; font-size: 12px; font-weight: 600; color: #5F665F; }
+  footer { margin-top: 48px; color: #6B716B; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>Lokali app review <span style="color:#6B716B;font-weight:600">· v1</span></h1>
+<p class="meta" style="background:#FBEBD2;color:#8A5A10;display:inline-block;padding:4px 12px;border-radius:999px;margin:8px 0 0">First pass, kept as written for study. <a href="../v2/index.html" style="color:#8A5A10;font-weight:700">See v2</a></p>
+<p class="meta">Live prototype v0.57.3 · guest and host app screens (admin later) · 1 Dec 2026 · judged on its own merits, not against Airy</p>
+<nav><a href="#critical">Critical</a><a href="#structure">Design structure</a><a href="#fixes">Top fixes</a><a href="#screens">Every screen</a><a href="#m-results">Mocks</a></nav>
+
+<div class="verdict"><b>Verdict:</b> the product thinking is strong: complete flows, believable local data, impact shown where money is spent. The visual structure is weaker: almost everything sits in a box, boxes sit inside boxes, and every screen has a floating gradient bar. The result looks busy and the main thing on each screen doesn't stand out. Fix the box system once and most screens improve together.</div>
+
+<h2 id="critical">Critical issues</h2>
+<div class="box crit"><ul>
+  <li><b>Same person, two states.</b> Guest Account shows "Become a host · Start" for Aina. The host Menu says she is the same account and has been "Host since Nov 2026". Guest Account should show "Switch to hosting".</li>
+  <li><b>Child's age differs.</b> Host chat says Irfan is 6; host Booking says "1 child · age 7".</li>
+  <li><b>Search and Results use different words.</b> Search's button says "Show 18 experiences"; Results says "18 trips". Pick one term for the same thing.</li>
+  <li><b>Floating bars cover content.</b> On Add time slot, the Save bar hides "Closes to new bookings when full". On Meet your guide, the Save bar covers the next field's label. The pages need bottom padding equal to the bar's height.</li>
+  <li><b>The lock screen looks broken.</b> Its counters read "0 apps · 0 screens · 0 listing sections" before the presenter loads. This is the first thing a tester sees.</li>
+</ul></div>
+
+<h2 id="structure">Design structure</h2>
+<div class="two">
+  <div class="box good"><h3>Works</h3><ul>
+    <li><b>Flows are complete.</b> Search → book → pay → confirmed → booking → cancel or review. Host apply → status → Today → booking → payout. Nothing dead-ends.</li>
+    <li><b>Data agrees across screens.</b> RM 480 − 15% = RM 408 on Today, Booking, Earnings and Menu; RM 85 per adult matches the RM 72.25 payout in the email.</li>
+    <li><b>Tab bars are clear.</b> Guest and host each have 4–5 tabs, and the active tab is a labelled pill.</li>
+    <li><b>Strong screens:</b> Host profile, Booking confirmed, Inbox (both), Chat, Earnings, host Booking ("To prepare").</li>
+  </ul></div>
+  <div class="box bad"><h3>Doesn't work</h3><ul>
+    <li><b>Four container styles</b> (cream tint, green tint, outlined, white raised), used without a rule. Checkout uses three on one screen and nests one inside another.</li>
+    <li><b>Box by default.</b> Lists, summaries, policies and reviews are all boxed, so nothing is the hero. Use boxes only for things you tap or a single highlight.</li>
+    <li><b>A floating gradient bar on nearly every screen</b>, even for a simple Save. Keep the floating bar for the money step (Book now, Pay now); dock Save and Next.</li>
+    <li><b>Two chip rows</b> on Results (filter + sort) and four filter blocks on Search. The same controls appear twice in the flow.</li>
+    <li><b>Decoration that does no job:</b> leaf watermarks, five full stars on every 5-star review, and a credit-card style for a bank account.</li>
+  </ul></div>
+</div>
+
+<h2 id="fixes">Top fixes, by impact</h2>
+<div class="box"><ol style="margin-left:18px">
+  <li><b>One container rule:</b> hairline rows by default; a tint for one highlight per screen; an outline only for inputs. Apply it first to Checkout, Cancel and Reviews (mocks below).</li>
+  <li><b>Fix the 5 critical issues above.</b> Each is a small change.</li>
+  <li><b>Floating bar only for Book now and Pay now.</b> Dock every other main button, and add bottom padding.</li>
+  <li><b>Results: one control row.</b> Filters plus Sort, which opens a sheet.</li>
+  <li><b>Reviews (guest and host): a summary that explains the score</b>, lighter rows, and stars only when a review isn't 5.</li>
+  <li><b>Host Today and Edit listing:</b> what needs attention first, then everything else.</li>
+</ol></div>
+
+<h2>Bold alternative</h2>
+<div class="box">Make impact the system, not a sticker. Today the impact appears as an overlay on photos, a tinted box at checkout and a stat on Account. Give it one consistent element instead: a green leaf line, "RM 77 · mangrove replanting", in the same place on the card, the listing, checkout, the confirmation and the receipt. Then it reads as a running tally across the guest's trips, the thing that makes Lokali different, instead of a badge that changes shape on every screen.</div>
+
+<h2>Lens conflicts</h2>
+<div class="box">Business wants impact and upsells on every screen; returning users want Bookings and Inbox to get them back to the task fast. Keep impact on booking and money screens, and keep it off the task screens.</div>
+
+<h2 id="screens">Every screen</h2>
+<table>
+<tr><th>Screen</th><th>Call</th><th>Note</th></tr>
+<tr><td>Lock screen</td><td><span class="tag mk">fix</span></td><td>"0 apps · 0 screens" counters before load.</td></tr>
+<tr><td>Home</td><td><span class="tag ok">good</span></td><td>Clear promise and a clear start. The leaf watermark on the cards is decoration.</td></tr>
+<tr><td>Search</td><td><span class="tag fx">tweak</span></td><td>4 filter blocks before any result. Category and price could wait until Results.</td></tr>
+<tr><td>Results</td><td><span class="tag mk">mock</span></td><td>Two chip rows. <a href="#m-results">Mock</a></td></tr>
+<tr><td>Experience</td><td><span class="tag ok">good</span></td><td>The 6-cell quick facts work well. Remove the leaf by the title.</td></tr>
+<tr><td>Host profile</td><td><span class="tag ok">good</span></td><td>Best-structured screen in the app.</td></tr>
+<tr><td>Choose date</td><td><span class="tag mk">mock</span></td><td>The summary card repeats the listing; the calendar is boxed. <a href="#m-date">Mock</a></td></tr>
+<tr><td>Sign in</td><td><span class="tag ok">good</span></td><td>Clean.</td></tr>
+<tr><td>Checkout</td><td><span class="tag mk">mock</span></td><td>3 box styles, one nested. <a href="#m-checkout">Mock</a></td></tr>
+<tr><td>Booking confirmed</td><td><span class="tag ok">good</span></td><td>"What happens next" is the right idea. It has two exits (View booking, Back to Explore); keep one main exit.</td></tr>
+<tr><td>Bookings</td><td><span class="tag ok">good</span></td><td>Photo cards fit trips.</td></tr>
+<tr><td>Booking details</td><td><span class="tag ok">good</span></td><td>The chip "In 4 days" and the meeting point are useful.</td></tr>
+<tr><td>Cancel booking</td><td><span class="tag mk">mock</span></td><td>Box-heavy, and the danger isn't set apart. <a href="#m-cancel">Mock</a></td></tr>
+<tr><td>All reviews</td><td><span class="tag mk">mock</span></td><td>Equal boxes, and five stars on every review. <a href="#m-reviews">Mock</a></td></tr>
+<tr><td>Email (guest)</td><td><span class="tag ok">good</span></td><td>A believable receipt. The Confirmation/Reminder toggle is a prototype control.</td></tr>
+<tr><td>Inbox (guest)</td><td><span class="tag ok">good</span></td><td>The trip line under each name is helpful.</td></tr>
+<tr><td>Chat (guest)</td><td><span class="tag ok">good</span></td><td>The pinned booking and safety line are right. A "Running late" quick reply is a nice touch.</td></tr>
+<tr><td>Write a review</td><td><span class="tag ok">good</span></td><td>Clear. "Amazing" under the stars is fine.</td></tr>
+<tr><td>Lokali for teams</td><td><span class="tag fx">tweak</span></td><td>Long single form. Split it into Company → Group → Interests steps, or collapse the optional fields.</td></tr>
+<tr><td>Account (guest)</td><td><span class="tag mk">fix</span></td><td>"Become a host" for an existing host (critical). The cover photo shows strangers, not Aina. The 3-stat box plus a green note repeat the impact.</td></tr>
+<tr><td>Become a host (intro)</td><td><span class="tag ok">good</span></td><td>General wording and one message per slide.</td></tr>
+<tr><td>Host sign-up</td><td><span class="tag ok">good</span></td><td>Pre-filled from the account; clear step bar.</td></tr>
+<tr><td>Application status</td><td><span class="tag fx">tweak</span></td><td>The "Prototype" state switch sits inside the app screen. Move it to the presenter's Summary panel.</td></tr>
+<tr><td>Today (host)</td><td><span class="tag mk">mock</span></td><td>Dark card + grey boxes per date. <a href="#m-today">Mock</a></td></tr>
+<tr><td>Calendar</td><td><span class="tag fx">tweak</span></td><td>"Every Saturday" appears in both the subtitle and the selected day (DUPE).</td></tr>
+<tr><td>Add time slot</td><td><span class="tag mk">fix</span></td><td>The Save bar covers the last hint (critical).</td></tr>
+<tr><td>Bookings (host)</td><td><span class="tag fx">tweak</span></td><td>Every date uses the same banana photo banner. Use a plain date header instead.</td></tr>
+<tr><td>Booking (host)</td><td><span class="tag ok">good</span></td><td>"To prepare" is excellent. The child's age doesn't match the chat (critical).</td></tr>
+<tr><td>Email (host)</td><td><span class="tag ok">good</span></td><td>The numbers match.</td></tr>
+<tr><td>Inbox (host)</td><td><span class="tag ok">good</span></td><td>The "1 unread in your own trips" bridge is smart.</td></tr>
+<tr><td>Chat (host)</td><td><span class="tag ok">good</span></td><td>Quick replies fit the question.</td></tr>
+<tr><td>Reviews (host)</td><td><span class="tag fx">tweak</span></td><td>Same star repetition as guest Reviews. The Reply button and "No reply yet" say the same thing.</td></tr>
+<tr><td>Listings</td><td><span class="tag ok">good</span></td><td>Live vs Draft is clear.</td></tr>
+<tr><td>Edit listing</td><td><span class="tag mk">mock</span></td><td>14 identical ticked rows in a tinted box. <a href="#m-builder">Mock</a></td></tr>
+<tr><td>Meet your guide</td><td><span class="tag mk">fix</span></td><td>The Save bar covers a field label (critical). The live preview is great.</td></tr>
+<tr><td>Price and policy</td><td><span class="tag ok">good</span></td><td>"You earn RM 72.25" right under the price is the best detail on the host side.</td></tr>
+<tr><td>Earnings</td><td><span class="tag ok">good</span></td><td>The payout stepper is clear. The stat box repeats the Menu.</td></tr>
+<tr><td>Bank details</td><td><span class="tag fx">tweak</span></td><td>A red credit-card graphic for a bank account. A plain row with the bank logo is enough.</td></tr>
+<tr><td>Menu (host)</td><td><span class="tag ok">good</span></td><td>Groups make sense, and the delete flow is careful.</td></tr>
+</table>
+
+<div id="mocks"></div>
+
+<footer>Mocks reuse the live palette and data. Where the live screen doesn't show a value (checkout per-person prices, review tag counts), the number is a sample and is flagged in the notes.</footer>
+</div>
+
+<script>
+function u(id, w) { return 'https://images.unsplash.com/photo-' + id + '?w=' + (w || 500) + '&q=60&auto=format&fit=crop'; }
+var IMG = { mang: '1784751449882-c2c28ca2dd78', mang2: '1644281264362-420bec9dbb73', forest: '1534953342533-7711c98712be', farm: '1625758476104-f2ed6c81248f', dan: '1500648767791-00dcc994a43e' };
+function bg(k, w) { return 'background-image:url(' + u(IMG[k], w) + ')'; }
+function stars(n) { var s = ''; for (var i = 0; i < 5; i++) s += i < n ? '★' : '☆'; return '<span class="st">' + s + '</span>'; }
+var LEAF = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M5 19c8 0 14-6 14-14C11 5 5 11 5 19zM5 19l7-7"/></svg>';
+var CHEV = '<span class="mut">›</span>';
+
+function mock(id, title, sub, now, nowNote, neu, neuNote, notes) {
+  return '<section class="mock" id="' + id + '"><h2>' + title + '</h2><p class="sub">' + sub + '</p><div class="wrap">' +
+    '<div class="col"><b>Now (live, v0.57.3)</b><p>' + nowNote + '</p><div class="ph">' + now + '</div></div>' +
+    '<div class="col rec"><b>Proposed</b><p>' + neuNote + '</p><div class="ph">' + neu + '</div></div>' +
+    '<div class="notes"><h4>What changed and why</h4><ul>' + notes.map(function (n) { return '<li>' + n + '</li>'; }).join('') + '</ul></div></div></section>';
+}
+
+/* 1 RESULTS */
+var resTop = '<div class="in" style="padding-top:16px"><div class="tint" style="border-radius:999px;padding:10px 16px"><b>Selangor</b> <span class="mut sm">· Any dates · 2 guests</span></div></div>';
+var resCard = '<div class="in" style="margin-top:12px"><div class="card"><div class="img" style="' + bg('mang') + '"><span class="ov">' + LEAF + ' 20% replants mangroves</span></div><div style="padding:10px 2px"><b>Mangrove &amp; fireflies by kampung boat</b><div class="sm mut">Kuala Selangor · 3.5 h · ★ 4.96 (128)</div><div class="b" style="margin-top:4px">RM 135 <span class="mut sm">/ adult</span></div></div></div></div>';
+var R_NOW = resTop + '<div class="in" style="margin-top:10px"><div class="chips"><span>Category</span><span>Price</span><span>Duration</span><span>Language</span></div><div class="chips"><span class="on">Recommended</span><span>Price</span><span>Rating</span><span>Nearest</span></div><div class="b" style="margin-top:8px">18 trips</div></div>' + resCard;
+var R_NEW = resTop + '<div class="in" style="margin-top:10px"><div class="chips"><span>⚲ Filters · 1</span><span class="on">Nature</span><span>Under RM 150</span><span>Half day</span></div><div class="row" style="padding:8px 0 0"><b>18 experiences</b><span class="sm b">Recommended ▾</span></div></div>' + resCard;
+
+/* 2 CHOOSE DATE */
+function cal(boxed) {
+  var h = '<div class="cal">' + ['M','T','W','T','F','S','S'].map(function (d) { return '<span class="h">' + d + '</span>'; }).join('') + '<span></span>';
+  for (var d = 1; d <= 20; d++) { var c = d < 3 ? 'x' : (d === 6 ? 'on' : ([5,6,12,13,19,20].indexOf(d) > -1 ? 'av2' : '')); h += '<span class="' + c + '">' + d + '</span>'; }
+  return boxed ? '<div class="bord" style="margin-top:12px"><div class="row" style="padding:0 0 8px"><span>‹</span><b>December 2026</b><span>›</span></div>' + h + '</div></div>' : '<div style="margin-top:14px"><div class="row" style="padding:0 0 8px"><b>December 2026</b><span class="mut">‹ &nbsp; ›</span></div>' + h + '</div></div>';
+}
+var D_NOW = '<div class="bar"><span class="bk">‹</span><b>Choose date</b></div><div class="in"><div class="tint"><div class="who"><span class="thumb" style="' + bg('mang', 160) + '"></span><div><b>Mangrove &amp; fireflies by kampung boat</b><small>With Pak Rahim · 3.5 hours</small><small><b style="color:#1F2A22">RM 135</b> / adult</small></div></div></div>' + cal(true) +
+  '<h3>Times</h3><div class="bord row" style="padding:12px 14px"><span><b>5:00 PM</b> – 8:30 PM</span><span class="sm mut">5 left</span></div></div><div class="cta">Continue</div>';
+var D_NEW = '<div class="bar"><span class="bk">‹</span><b>Choose date</b><small>Mangrove &amp; fireflies · RM 135 / adult</small></div><div class="in">' + cal(false) +
+  '<div class="hr" style="margin-top:12px"></div><h3>Sun, 6 Dec</h3><div class="row hr"><span><span class="radio on" style="display:inline-block;vertical-align:-4px;margin-right:10px"></span><b>5:00 PM</b> – 8:30 PM</span><span class="sm mut">5 places left</span></div></div><div class="cta">Continue · Sun, 6 Dec</div>';
+
+/* 3 CHECKOUT (per-person prices are sample: totals from the live email) */
+var C_NOW = '<div class="bar"><span class="bk">‹</span><b>Checkout</b></div><div class="in"><div class="tint"><div class="who"><span class="thumb" style="' + bg('mang', 160) + '"></span><div><b>Mangrove &amp; fireflies</b><small>Sun, 6 Dec · 5:00 PM · 3 guests</small></div></div></div>' +
+  '<div class="bord lines" style="margin-top:12px"><div class="row"><span>2 adults × RM 135</span><span>RM 270.00</span></div><div class="row"><span>1 child × RM 115</span><span>RM 115.00</span></div><div class="row"><span>Service fee (5%)</span><span>RM 19.25</span></div><div class="row b hr"><span>Total</span><span>RM 404.25</span></div><div class="tintg sm" style="margin-top:8px">' + LEAF + ' <b>RM 77</b> of this goes to replanting mangroves in Pak Rahim\'s village.</div></div>' +
+  '<div class="tint sm" style="margin-top:12px"><b>Free cancellation</b><br>Full refund until Thu, 3 Dec, 5:00 PM. After that, no refund.</div></div><div class="cta">Pay now · RM 404.25</div>';
+var C_NEW = '<div class="bar"><span class="bk">‹</span><b>Checkout</b></div><div class="in"><div class="who" style="padding-bottom:14px"><span class="thumb" style="' + bg('mang', 160) + '"></span><div><b>Mangrove &amp; fireflies</b><small>Sun, 6 Dec · 5:00 PM · 2 adults, 1 child</small></div><span class="sm b" style="margin-left:auto;color:#2F5D3A">Edit</span></div>' +
+  '<div class="hr lines" style="padding-top:8px"><div class="row"><span>2 adults × RM 135</span><span>RM 270.00</span></div><div class="row"><span>1 child × RM 115</span><span>RM 115.00</span></div><div class="row"><span>Service fee (5%)</span><span>RM 19.25</span></div><div class="row" style="font-size:17px;font-weight:750;padding-top:10px"><span>Total</span><span>RM 404.25</span></div></div>' +
+  '<div class="row hr sm" style="color:#2F5D3A"><span>' + LEAF + ' <b>RM 77</b> replants mangroves in the village</span></div>' +
+  '<div class="row hr"><div><b style="font-size:14px">Payment</b><div class="sm mut">Visa •• 4242</div></div>' + CHEV + '</div>' +
+  '<div class="row hr sm"><span class="mut">Free cancellation until Thu, 3 Dec, 5:00 PM</span>' + CHEV + '</div></div><div class="cta">Pay RM 404.25</div>';
+
+/* 4 CANCEL */
+var reasons = ['Plans changed', 'Weather', 'Booked the wrong date', 'Something else'];
+var K_NOW = '<div class="bar"><span class="bk">‹</span><b>Cancel booking</b></div><div class="in"><div class="bord"><div class="sm mut">You get back</div><div style="font-size:26px;font-weight:800;color:#2F5D3A;line-height:32px">RM 404.25</div><div class="sm mut">Full refund to Visa •• 4242 in 5–10 days</div></div>' +
+  '<div class="tint sm" style="margin-top:12px"><b>Cancellation policy</b><br>Full refund until Thu, 3 Dec, 5:00 PM.</div><h3>Why are you cancelling?</h3><div class="bord" style="padding:4px 14px">' + reasons.map(function (r, i) { return '<div class="row' + (i ? ' hr' : '') + '"><span>' + r + '</span><span class="radio' + (i ? '' : ' on') + '"></span></div>'; }).join('') + '</div></div>' +
+  '<div class="cta">Keep booking</div><div class="ghost" style="color:#C8102E">Confirm cancellation</div>';
+var K_NEW = '<div class="bar"><span class="bk">‹</span><b>Cancel booking</b><small>Mangrove &amp; fireflies · Sun, 6 Dec</small></div><div class="in"><div style="padding:8px 0 14px"><div style="font-size:30px;font-weight:800;line-height:36px">RM 404.25</div><div class="mut">Full refund to Visa •• 4242 · 5–10 days</div><div class="sm mut" style="margin-top:2px">Free cancellation until Thu, 3 Dec, 5:00 PM</div></div>' +
+  '<div class="hr"></div><h3>Reason <span class="mut" style="font-weight:400">(optional)</span></h3>' + reasons.map(function (r, i) { return '<div class="row' + (i ? ' hr' : '') + '"><span>' + r + '</span><span class="radio' + (i ? '' : ' on') + '"></span></div>'; }).join('') + '<div class="sm mut" style="margin-top:6px">Pak Rahim is told and the 3 places reopen.</div></div>' +
+  '<div class="cta redf">Cancel booking</div><div class="ghost">Keep booking</div>';
+
+/* 5 REVIEWS */
+var RV = [['H','Hidayah','Johor Bahru · Nov 2026','A silent paddle, no engine, just the water and the fireflies. Unforgettable.',5,''],['W','Wei Ming','Penang · Nov 2026','Easy for our parents too. Life jackets for everyone and a calm boat.',5,''],['A','Ahmad Faiz','Kuala Lumpur · Oct 2026','Beautiful night. I only wish we had more time with the fireflies.',4,'Thank you Ahmad! On quiet nights we now stay 15 minutes longer.']];
+var DAN = { txt: 'Silent paddling under thousands of blinking lights. My kids still talk about it. Pak Rahim\'s wife\'s kuih were the best we had in Malaysia.', rep: 'Terima kasih Daniel! Come back in the dry season, the fireflies are even brighter.' };
+var avD = '<span class="av" style="' + bg('dan', 120) + '"></span>';
+var pics = '<div class="pics"><span style="' + bg('mang', 200) + '"></span><span style="' + bg('mang2', 200) + '"></span></div>';
+var V_NOW = '<div class="bar"><span class="bk">‹</span><b>Reviews</b></div><div class="in"><div class="tint" style="background:linear-gradient(120deg,#EEF2E9,#F7F2E6)"><div style="font-size:32px;font-weight:800;color:#2F5D3A;line-height:36px">4.96</div>' + stars(5) + '<div class="sm mut">128 reviews</div></div>' +
+  '<div class="chips" style="margin:10px 0"><span class="on">Newest</span><span>Highest</span><span>Lowest</span><span>With photos</span></div>' +
+  '<div class="tint" style="margin-bottom:10px"><div class="who">' + avD + '<div><b>Daniel</b><small>Ipoh · Nov 2026</small></div>' + stars(5) + '</div><p class="txt">' + DAN.txt + '</p>' + pics + '<div class="rep0"><small>Reply from Pak Rahim</small>' + DAN.rep + '</div></div>' +
+  RV.slice(0, 1).map(function (r) { return '<div class="tint"><div class="who"><span class="av">' + r[0] + '</span><div><b>' + r[1] + '</b><small>' + r[2] + '</small></div>' + stars(r[4]) + '</div><p class="txt">' + r[3] + '</p></div>'; }).join('') + '</div>';
+var V_NEW = '<div class="bar"><span class="bk">‹</span><b>Reviews</b><small>Mangrove &amp; fireflies by kampung boat</small></div><div class="in"><div class="who"><span style="font-size:38px;font-weight:800;color:#2F5D3A;line-height:42px">4.96</span><div>' + stars(5) + '<small>128 reviews · 124 five-star</small></div></div>' +
+  '<div class="chips" style="flex-wrap:wrap;margin-top:8px"><span style="border:0;background:#F3F1EA">Great guide <i class="mut" style="font-style:normal">48</i></span><span style="border:0;background:#F3F1EA">Kids loved it <i class="mut" style="font-style:normal">31</i></span><span style="border:0;background:#F3F1EA">Calm, no engines <i class="mut" style="font-style:normal">27</i></span></div>' +
+  '<div class="row" style="margin-top:6px"><span class="seg"><span class="on">Newest</span><span>Highest</span><span>Lowest</span></span><span class="pill" style="background:#fff;border:1px solid #DDD9CE">▦ Photos</span></div>' +
+  '<div class="tint" style="margin-top:6px"><div class="sm b" style="color:#2F5D3A;margin-bottom:8px">★ MOST HELPFUL · 23 found this useful</div><div class="who">' + avD + '<div><b>Daniel</b><small>Ipoh · Nov 2026</small></div></div><p class="txt" style="font-weight:500">“' + DAN.txt + '”</p>' + pics + '<div class="rep"><small>Reply from Pak Rahim</small>' + DAN.rep + '</div></div>' +
+  RV.map(function (r, i) { return '<div style="padding:14px 0;' + (i ? 'border-top:1px solid #ECE9E0' : '') + '"><div class="who"><span class="av">' + r[0] + '</span><div><b>' + r[1] + '</b><small>' + r[2] + (r[4] < 5 ? ' · ' + stars(r[4]) : '') + '</small></div></div><p class="txt">' + r[3] + '</p>' + (r[5] ? '<div class="rep"><small>Reply from Pak Rahim</small>' + r[5] + '</div>' : '') + '</div>'; }).join('') + '</div>';
+
+/* 6 HOST TODAY */
+var tHead = '<div class="in" style="padding-top:18px"><div class="row" style="padding:0 0 10px"><b style="font-size:18px">Coming up</b><span class="sm b" style="color:#2F5D3A">Calendar</span></div></div>';
+var dkCard = '<div class="dk"><div class="w"><b style="color:#fff">In 3 days</b> · Sat, 5 Dec</div><div class="t">9:00 – 11:30 AM</div><div class="row" style="padding:0"><div class="pbar" style="flex:1"><i style="width:75%"></i></div><span class="sm" style="margin-left:10px;margin-top:10px">6 of 8 booked</span></div><div class="sm" style="margin-top:8px;color:rgba(255,255,255,.8)">3 bookings · <span style="color:#FFB4A8">1 allergy</span></div></div>';
+var dates = [['12', 'No bookings yet', 0], ['19', 'No bookings yet', 0], ['26', 'Blocked', -1]];
+var T_NOW = '<div style="height:120px;' + bg('farm', 600) + ';background-size:cover"></div>' + tHead + '<div class="in">' + dkCard + dates.map(function (d) { return '<div class="tint" style="margin-top:10px"><div class="row" style="padding:0"><div><div class="sm mut">Sat</div><b style="font-size:17px">' + d[0] + '</b></div><div style="flex:1;margin-left:14px"><b style="font-size:14px">' + (d[2] < 0 ? '' : '9:00 – 11:30 AM') + '</b><div class="gbar" style="margin-top:6px"><i style="width:0"></i></div></div><span class="sm mut" style="margin-left:10px">' + d[1] + '</span></div></div>'; }).join('') + '</div>';
+var T_NEW = '<div style="height:120px;' + bg('farm', 600) + ';background-size:cover"></div>' + tHead + '<div class="in">' +
+  '<div class="row hr" style="border:0;background:#FCEDEA;border-radius:14px;padding:10px 12px;margin-bottom:12px"><div class="sm"><b>New booking · Hafiz Ismail</b><br><span class="mut">Sat, 5 Dec · 1 adult · vegetarian</span></div>' + CHEV + '</div>' +
+  dkCard + dates.map(function (d, i) { return '<div class="row' + (i ? ' hr' : '') + '" style="padding:12px 0"><div style="width:40px;text-align:center"><div class="sm mut">Sat</div><b style="font-size:17px;' + (d[2] < 0 ? 'text-decoration:line-through;color:#A9A69C' : '') + '">' + d[0] + '</b></div><div style="flex:1"><b style="font-size:14px">' + (d[2] < 0 ? 'Blocked' : '9:00 – 11:30 AM') + '</b></div><span class="sm mut">' + (d[2] < 0 ? '' : '0 of 8') + '</span></div>'; }).join('') + '</div>';
+
+/* 7 EDIT LISTING */
+var secs = [['Hook', 'Title, promise, 5 photos'], ['Quick facts', '2.5 hours · 2–8 guests'], ['Story', '146 / 200 words'], ['Itinerary', '4 steps'], ['Included and not included', 'Apron, recipe card, kuih'], ['Meet your guide', '3 of 4 prompts'], ['Impact', '10% plants native trees'], ['Getting there', 'Kampung Sungai Lui']];
+var B_NOW = '<div class="bar"><span class="bk">‹</span><b>Edit listing</b></div><div class="in"><div class="sm" style="color:#2F5D3A">● Live since Fri, 20 Nov</div><b style="font-size:20px;line-height:26px;display:block">Forest-edge farm walk &amp; kuih morning</b><div class="sm mut" style="margin:4px 0 8px">Changes to a live listing are checked by the Lokali team before guests see them.</div><span class="pill" style="background:#fff;border:1px solid #DDD9CE">Preview as guest</span>' +
+  '<div class="tint" style="margin-top:12px;padding:4px 12px">' + secs.slice(0, 6).map(function (s, i) { return '<div class="row' + (i ? ' hr' : '') + '"><span class="tick">✓</span><div style="flex:1"><b style="font-size:14px">' + s[0] + '</b><div class="sm mut">' + s[1] + '</div></div>' + CHEV + '</div>'; }).join('') + '</div></div>';
+var B_NEW = '<div class="bar"><span class="bk">‹</span><b>Edit listing</b><small>Forest-edge farm walk &amp; kuih morning</small></div><div class="in"><div class="row" style="padding:0 0 4px"><span class="sm" style="color:#2F5D3A">● Live · 14 of 14 sections done</span><span class="sm b" style="color:#2F5D3A">Preview</span></div>' +
+  '<h3>Worth a look</h3><div class="row"><div style="flex:1"><b style="font-size:14px">Meet your guide</b><div class="sm mut">3 of 4 prompts · "My favourite spot" is empty</div></div>' + CHEV + '</div><div class="row hr"><div style="flex:1"><b style="font-size:14px">Story</b><div class="sm mut">146 / 200 words</div></div>' + CHEV + '</div>' +
+  '<h3>All sections</h3>' + secs.filter(function (s) { return s[0] !== 'Meet your guide' && s[0] !== 'Story'; }).map(function (s, i) { return '<div class="row' + (i ? ' hr' : '') + '"><div style="flex:1"><b style="font-size:14px">' + s[0] + '</b><div class="sm mut">' + s[1] + '</div></div>' + CHEV + '</div>'; }).join('') + '<div class="sm mut" style="margin-top:8px">Changes are checked before guests see them.</div></div>';
+
+document.getElementById('mocks').innerHTML =
+  mock('m-results', 'Results: one control row', 'Today the filter chips and the sort chips each take a row, and the count uses a different word from Search.', R_NOW, 'A filter row and a sort row, then "18 trips".', R_NEW, 'Filters + quick chips in one row; the count and Sort share one line.', ['<b>One row of chips</b>: "Filters · 1" opens the full sheet; quick chips are the 3 most-used filters.', '<b>Sort moves to the count line</b> as "Recommended ▾" (opens a sheet). It changes order, not the set, so it doesn\'t need a row of its own.', '<b>"18 experiences"</b>, the same word Search\'s button uses.', 'Frees about 44 px, so the top pick shows more of the photo.', '<b>Quick chips are a suggestion</b>, not in the brief.']) +
+  mock('m-date', 'Choose date: drop the repeat', 'The summary card repeats the listing the guest has just read, and the calendar sits in a bordered box.', D_NOW, 'Listing card + boxed calendar + boxed time row.', D_NEW, 'Name and price as the subtitle; calendar and times unboxed.', ['<b>Listing in the header subtitle</b>, not a card: the guest has just come from it (DUPE).', '<b>Calendar unboxed</b>: it is the main thing on the screen, so it needs no frame.', '<b>Time rows</b> with radio and "5 places left", grouped under the chosen date.', '<b>Button says the date</b> ("Continue · Sun, 6 Dec"), so the choice is confirmed where the thumb is.']) +
+  mock('m-checkout', 'Checkout: one structure', 'Three container styles on one screen (tinted summary, outlined price box with a tinted impact box nested inside, tinted policy box).', C_NOW, 'Tint, outline, tint-in-outline, tint.', C_NEW, 'One list with hairlines; the total is the biggest thing on the screen.', ['<b>No boxes</b>: summary, price, impact, payment and policy are rows separated by hairlines.', '<b>The total is the hero</b> (17 px bold), and the button repeats the amount.', '<b>Impact is one green line</b> under the total, no box in a box. It is the same line as on the card and the confirmation (see Bold alternative).', '<b>Payment and policy are tappable rows</b> with ›; the policy detail opens on tap.', '<b>Edit</b> on the summary returns to date and guests, so the guest doesn\'t have to go Back twice.', '<b>Sample numbers</b>: RM 135 / RM 115 per person (the live email gives only RM 385 + RM 19.25 fee).']) +
+  mock('m-cancel', 'Cancel booking: the consequence first, the danger set apart', 'Today the refund, the policy and the reason list are three boxes, and the red action is a plain link under a gold "Keep booking".', K_NOW, 'Three boxes; gold Keep booking, red text Confirm.', K_NEW, 'Refund amount as the headline, plain reason rows, a red Cancel booking button.', ['<b>The refund is the headline</b>, unboxed: it answers "what do I lose?" first.', '<b>The policy shrinks to one line</b> under it; it only explains the refund amount.', '<b>Reason is optional</b>, with plain radio rows.', '<b>What happens</b>: "Pak Rahim is told and the 3 places reopen".', '<b>The red full-width button names the action</b>; Keep booking is the quiet second action. The confirm step stays (MIMS 13).', '<b>The gold gradient is kept off this screen</b>: here gold would push the user toward the wrong button.']) +
+  mock('m-reviews', 'All reviews: a summary that explains', 'Equal boxes for the summary, every review and every reply, and five large stars on each review. Host Reviews has the same issue.', V_NOW, 'Equal boxes; five stars on every review.', V_NEW, 'Summary + tags, sort and filter split, one featured review, then light rows.', ['<b>The experience name under the title</b>, so the screen makes sense from a shared link.', '<b>"124 five-star" + what guests mention</b>: explains the 4.96 instead of repeating it. The tag counts are samples.', '<b>Sort as a segmented control; Photos as its own filter.</b>', '<b>Most helpful review featured</b>, then the other reviews as light rows (about 4 per screen instead of 2.5).', '<b>Stars only when a review isn\'t 5</b>, so a 4-star stands out.', 'Apply the same to <b>host Reviews</b>: drop "No reply yet" (the Reply button says it).']) +
+  mock('m-today', 'Host Today: what needs you, then what\'s next', 'Each empty date is a grey box with an empty bar, and the "To do" sits below them, under the fold.', T_NOW, 'Dark card + a grey box per date; To do below.', T_NEW, 'To do on top, the next class as the dark card, later dates as plain rows.', ['<b>To do comes first</b>, as one tinted row: a new booking needs action, while the dates are only information.', '<b>Later dates as plain rows</b>: an empty bar in a box looks like a loading state.', '<b>"0 of 8"</b> instead of "No bookings yet" repeated three times.', 'The dark card is kept: it is the right hero.']) +
+  mock('m-builder', 'Edit listing: attention first', 'All 14 sections are ticked green rows inside one tinted box, so the 2 that could be better look the same as the 12 that are done.', B_NOW, '14 identical ticked rows in a tinted box.', B_NEW, 'Status in one line, "Worth a look" first, the rest as plain rows.', ['<b>One status line</b> ("Live · 14 of 14 sections done") replaces 14 ticks.', '<b>"Worth a look"</b> lifts the sections that are done but thin (3 of 4 prompts, 146 of 200 words), with the reason.', '<b>The other sections are plain rows</b>, no box and no tick.', '<b>Listing name in the header</b>; the review note becomes one line at the end.', '<b>"Worth a look" is a suggestion</b>, not in the brief.']);
+</script>
+</body>
+</html>
